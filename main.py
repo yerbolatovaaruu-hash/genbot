@@ -1,4 +1,3 @@
-
 import os
 import requests
 from flask import Flask, request
@@ -6,14 +5,14 @@ from flask import Flask, request
 app = Flask(__name__)
 
 TOKEN = os.environ.get("BOT_TOKEN")
-API = f"https://api.telegram.org/bot{TOKEN}"
+API = f"https://telegram.org{TOKEN}"
 
 keyboard = {
     "keyboard": [
         [{"text": "🧬 Генетика туралы"}],
         [{"text": "🔬 ДНҚ және РНҚ"}],
-        [{"text": "🧫 Ген және хромосома"}],
-        [{"text": "📚 Мендель заңдары"}],
+        [{"text": "🧪 Ген және хромосома"}],
+        [{"text": "📊 Мендель заңдары"}],
         [{"text": "📝 Тест тапсыру"}],
         [{"text": "💡 Қызықты фактілер"}]
     ],
@@ -52,50 +51,42 @@ def webhook():
             "Генетика әлемін бірге үйренейік!\n"
             "Төмендегі мәзірден бөлім таңда."
         )
-
     elif text == "🧬 Генетика туралы":
         answer = (
             "Генетика — тұқым қуалаушылық "
             "пен өзгергіштікті зерттейтін ғылым."
         )
-
     elif text == "🔬 ДНҚ және РНҚ":
         answer = (
             "ДНҚ тұқым қуалайтын ақпаратты сақтайды.\n"
             "РНҚ генетикалық ақпараттың жүзеге асуына қатысады."
         )
-
-    elif text == "🧫 Ген және хромосома":
+    elif text == "🧪 Ген және хромосома":
         answer = (
             "Ген — ДНҚ-ның белгілі бір функционалдық бөлігі.\n"
             "Хромосома ДНҚ мен ақуыздардан тұрады."
         )
-
-    elif text == "📚 Мендель заңдары":
+    elif text == "📊 Мендель заңдары":
         answer = (
             "Мендельдің негізгі заңдары:\n"
             "1. Біркелкілік заңы.\n"
             "2. Ажырау заңы.\n"
             "3. Тәуелсіз тұқым қуалау заңы."
         )
-
     elif text == "📝 Тест тапсыру":
         answer = (
-            "📝 Тест сұрағы:\n\n"
+            "Тест сұрағы:\n\n"
             "Тұқым қуалаушылықтың негізгі бірлігі?\n\n"
-            "A) Жасуша\n"
-            "B) Ген\n"
-            "C) Ұлпа\n\n"
-            "Жауабыңды A, B немесе C деп жаз."
+            "А) Жасуша\n"
+            "В) Ген\n"
+            "С) Ұлпа\n\n"
+            "Жауабыңды А, В немесе С деп жаз."
         )
-
-    elif text.upper() in ["A", "B", "C"]:
-        answer = (
-            "B".__eq__(text.upper()) and
-            "✅ Дұрыс! Жауабы — Ген." or
-            "❌ Қате. Дұрыс жауап — B) Ген."
-        )
-
+    elif text.upper() in ["А", "В", "С", "A", "B", "C"]:
+        if text.upper() in ["В", "B"]:
+            answer = "✅ Дұрыс! Жауабы — Ген."
+        else:
+            answer = "❌ Қате. Дұрыс жауап — В) Ген."
     elif text == "💡 Қызықты фактілер":
         answer = (
             "💡 Қызықты фактілер:\n"
@@ -103,19 +94,19 @@ def webhook():
             "2. ДНҚ қос шиыршықты құрылымға ие.\n"
             "3. ДНҚ құрамында төрт негізгі азотты негіз бар."
         )
-
     else:
-        answer = "Мәзірден қажетті бөлімді таңдаңыз 😊"
+        answer = "Мәзірден қажетті бөлімді таңдаңыз 👇"
 
     send_message(chat_id, answer)
     return "OK"
 
-if TOKEN:
-    requests.post(
-        API + "/setWebhook",
-        json={
-            "url": os.environ.get("RENDER_EXTERNAL_URL", "") + "/webhook"
-        },
-        timeout=15
-    )
-  
+if __name__ == "__main__":
+    if TOKEN and os.environ.get("RENDER_EXTERNAL_URL"):
+        requests.post(
+            API + "/setWebhook",
+            json={"url": os.environ.get("RENDER_EXTERNAL_URL") + "/webhook"},
+            timeout=15
+        )
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+    
