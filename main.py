@@ -5,7 +5,7 @@ from flask import Flask, request
 app = Flask(__name__)
 
 TOKEN = os.environ.get("BOT_TOKEN")
-API = https://api.telegram.org/bot{TOKEN}
+API = f"https://api.telegram.org/bot{TOKEN}"
 
 
 keyboard = {
