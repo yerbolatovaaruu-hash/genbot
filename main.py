@@ -7,6 +7,7 @@ app = Flask(__name__)
 TOKEN = os.environ.get("BOT_TOKEN")
 API = f"https://telegram.org{TOKEN}"
 
+
 keyboard = {
     "keyboard": [
         [{"text": "🧬 Генетика туралы"}],
