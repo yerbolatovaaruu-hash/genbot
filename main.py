@@ -8,7 +8,6 @@ app = Flask(__name__)
 TOKEN = os.environ.get("BOT_TOKEN")
 API = f"https://telegram.org{TOKEN}"
 
-# Әр пайдаланушының ағымдағы тест сұрағын сақтау үшін
 user_state = {}
 
 keyboard = {
@@ -143,7 +142,6 @@ def webhook():
     elif text.upper() in ["А", "В", "С", "A", "B", "C"]:
         if chat_id in user_state:
             q_data = user_state[chat_id]
-            # Кириллица мен латын әріптерін теңестіру
             mapping = {"А": "A", "В": "B", "С": "C", "A": "A", "B": "B", "C": "C"}
             user_ans = mapping[text.upper()]
             
@@ -176,4 +174,5 @@ if __name__ == "__main__":
             timeout=15
         )
     port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
     
